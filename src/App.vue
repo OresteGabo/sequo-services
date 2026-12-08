@@ -158,7 +158,7 @@ function prepareEmail() {
           <p v-for="paragraph in text.about.story" :key="paragraph">{{ paragraph }}</p>
           <a class="text-link" :href="link('app')">{{ text.home.action }}</a>
         </div>
-        <ProductPreview src="/screens/customer-home.webp" :alt="text.home.captureAlt" :caption="previewCaption" />
+        <ProductPreview src="/screens/customer-home.webp" :alt="locale === 'fr' ? 'Catalogue et produits de démonstration dans l’application SEQUO' : 'Catalogue and demonstration products in the SEQUO app'" :caption="previewCaption" />
       </section>
       <section class="section-space wrap"><div class="feature-grid"><article v-for="item in text.about.values" :key="item.title"><span class="outline-icon"><SequoIcon :name="item.icon" /></span><h2>{{ item.title }}</h2><p>{{ item.text }}</p></article></div></section>
       <section class="place-section"><div class="wrap"><span class="outline-icon"><SequoIcon name="pin" /></span><h2>{{ text.about.placeTitle }}</h2><p>{{ text.about.placeText }}</p><a class="text-link" :href="link('contact')">{{ contactCopy.contactAction }}<SequoIcon name="arrow" /></a></div></section>

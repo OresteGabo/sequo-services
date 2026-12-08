@@ -1,4 +1,10 @@
-# Commerce hero visual provenance
+# Image provenance
+
+## Agbalépédo market photograph
+
+`agbalepedo-market.webp` and `agbalepedo-market-780.webp` are resized WebP copies of [Commerce de légumes au marché d’Agbalépédo 01](https://commons.wikimedia.org/wiki/File:Commerce_de_l%C3%A9gumes_au_march%C3%A9_d%27agbal%C3%A9p%C3%A9do_01.jpg), photographed by Graciellucky in Lomé on 17 June 2023. The homepage frames the photograph responsively and credits the author. Both copies are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Original commerce hero illustration
 
 - Created: 2026-11-09.
 - Source: one original AI-generated image, produced with the built-in `image_gen` tool; no reference photograph or stock image was supplied.

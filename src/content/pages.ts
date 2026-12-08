@@ -31,7 +31,7 @@ type Product = {
 type Copy = {
   nav: Record<Page, string>; partners: string; menu: string; close: string; skip: string; mainNav: string; footerNav: string
   language: string; localeName: string; otherLanguage: string; homeLabel: string
-  home: { title: string; lead: string; action: string; partnerAction: string; captureAlt: string; captureCaption: string }
+  home: { title: string; lead: string; action: string; partnerAction: string; photoAlt: string; photoLocation: string; photoCrop: string }
   relays: { title: string; lead: string; action: string; how: string; intro: string; detail: string; features: Feature[]; steps: { title: string; text: string }[]; question: string; answer: string; partnerPrompt: string; partnerAction: string; visualCaption: string }
   products: Record<ProductPage, Product>
   common: { discover: string; how: string; inside: string; enlarge: string; closeImage: string; nextScreen: string; previousScreen: string; appScreens: string; frenchScreen: string; viewHelp: string; explore: string; contactTitle: string; contactEmphasis: string; contactText: string; contactAction: string; footerLine: string; footerSub: string; top: string; screenshotAlt: string; related: string }
@@ -47,11 +47,11 @@ export const copy: Record<Locale, Copy> = {
     partners: 'Devenir partenaire', menu: 'Menu', close: 'Fermer', skip: 'Aller au contenu', mainNav: 'Navigation principale', footerNav: 'Explorer SEQUO',
     language: 'Langue du site', localeName: 'Français', otherLanguage: 'English', homeLabel: 'SEQUO — accueil',
     home: {
-      title: 'Vos achats dans les commerces de Lomé',
-      lead: 'SEQUO est une application pour trouver les produits des commerçants, préparer votre panier et suivre la commande jusqu’à la livraison ou au retrait en point relais.',
+      title: 'Vos achats à Lomé',
+      lead: 'Retrouvez les produits des commerces de la ville dans l’application SEQUO. Composez votre panier et suivez votre commande jusqu’à la livraison ou au retrait en point relais.',
       action: 'Découvrir l’application', partnerAction: 'Devenir partenaire',
-      captureAlt: 'Écran d’accueil de SEQUO avec le catalogue, les catégories et les produits de démonstration',
-      captureCaption: 'Le catalogue dans SEQUO · Capture de démonstration',
+      photoAlt: 'Tomates, piments et gombos sur un étal du marché d’Agbalépédo',
+      photoLocation: 'Marché d’Agbalépédo, Lomé', photoCrop: 'Photo recadrée',
     },
     relays: {
       title: 'Retirer un colis en point relais', lead: 'Les points relais ne sont pas encore disponibles. À leur ouverture, les articles éligibles pourront être retirés dans un point proposé avec votre commande. Voici comment préparer votre retrait.', action: 'Découvrir l’application client', how: 'Comment retirer mon colis ?',
@@ -190,11 +190,11 @@ export const copy: Record<Locale, Copy> = {
     partners: 'Become a partner', menu: 'Menu', close: 'Close', skip: 'Skip to content', mainNav: 'Main navigation', footerNav: 'Explore SEQUO',
     language: 'Website language', localeName: 'English', otherLanguage: 'Français', homeLabel: 'SEQUO — home',
     home: {
-      title: 'Shop with local businesses in Lomé',
-      lead: 'Use the SEQUO app to browse local products, put together a basket and track your order through delivery or pickup at a collection point.',
+      title: 'Shop locally in Lomé',
+      lead: 'Find products from local shops in the SEQUO app. Build your basket and track your order through delivery or pickup at a collection point.',
       action: 'Explore the app', partnerAction: 'Become a partner',
-      captureAlt: 'SEQUO home screen with the catalogue, categories and demonstration products',
-      captureCaption: 'The SEQUO catalogue · French-language demo screenshot',
+      photoAlt: 'Tomatoes, peppers and okra on a stall at Agbalépédo market',
+      photoLocation: 'Agbalépédo market, Lomé', photoCrop: 'Cropped photo',
     },
     relays: {
       title: 'Collect a parcel at a collection point', lead: 'Relay points are not available yet. When they open, eligible items can be collected at a point offered with your order. Here is how to prepare for collection.', action: 'Explore the customer app', how: 'How do I collect my parcel?',

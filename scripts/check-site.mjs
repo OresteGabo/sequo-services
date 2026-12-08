@@ -46,7 +46,8 @@ try {
       for (const page of ['app', 'merchants', 'riders', 'hubPartners']) {
         assert(main.includes(`href="${paths[locale][page]}"`), `Missing ${page} homepage link: ${route}`)
       }
-      assert(main.includes('/screens/customer-home.webp') && main.includes('/screens/customer-basket.webp'), 'Missing genuine customer screenshots')
+      assert(main.includes('/images/agbalepedo-market.webp') && main.includes('/screens/customer-basket.webp'), 'Missing the market photo or the customer basket screenshot')
+      assert(main.includes('Graciellucky') && main.includes('https://creativecommons.org/licenses/by-sa/4.0/'), 'Missing market photo attribution')
       assert(!/commerce-local-partner\.webp|handoff-note|ecosystem-strip/.test(main), 'Old homepage hero elements are still present')
     }
     if (route === paths.fr.relays || route === paths.en.relays) {
@@ -169,7 +170,7 @@ try {
           await pause(100)
         }
         if (page === 'merchants' || page === 'home' || page === 'about' || page === 'riders') {
-          assert(await evaluate(`[...document.querySelectorAll('figure')].filter(f => f.querySelector('img[src^="/images/"]')).every(f => f.querySelector('.ai-label')?.textContent.includes(${JSON.stringify(locale === 'fr' ? 'IA' : 'AI')}))`, sessionId), 'Missing visible AI disclosure')
+          assert(await evaluate(`[...document.querySelectorAll('figure:not(.home-market)')].filter(f => f.querySelector('img[src^="/images/"]')).every(f => f.querySelector('.ai-label')?.textContent.includes(${JSON.stringify(locale === 'fr' ? 'IA' : 'AI')}))`, sessionId), 'Missing visible AI disclosure')
         }
         if (page === 'merchants' && width === 390) {
           assert.equal(await evaluate('document.querySelectorAll(".merchant-questions details").length', sessionId), 4)
@@ -186,6 +187,7 @@ try {
           assert(await evaluate('document.querySelector(".form-note").textContent.length > 30', sessionId))
         }
         if ((locale === 'fr' && width !== 320) || (locale === 'en' && page === 'home' && width !== 320)) {
+          await evaluate('document.fonts.ready.then(() => true)', sessionId)
           const capture = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }, sessionId)
           fs.writeFileSync(path.join(output, `${locale}-${page}-${width}.png`), Buffer.from(capture.data, 'base64'))
         }

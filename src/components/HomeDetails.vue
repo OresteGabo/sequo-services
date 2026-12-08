@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { experience } from '../content/experience'
 import { paths, type Locale } from '../content/pages'
 
 const props = defineProps<{ locale: Locale }>()
 const links = paths[props.locale]
-const availability = experience[props.locale]
 const partnerPages = ['merchants', 'riders', 'hubPartners'] as const
 const home = {
   fr: {
@@ -84,16 +82,18 @@ const home = {
 
 <template>
   <section id="devenir-partenaire" class="home-partners" aria-labelledby="home-partners-title">
-    <div class="wrap">
-      <div class="section-heading">
+    <div class="wrap partner-layout">
+      <div class="partner-heading">
         <h2 id="home-partners-title">{{ home.partnerTitle }}</h2>
         <p>{{ home.partnerIntro }}</p>
       </div>
       <ul class="partner-directory" role="list">
         <li v-for="page in partnerPages" :key="page">
           <a :href="links[page]">
-            <h3>{{ home.partners[page].title }}</h3>
-            <p>{{ home.partners[page].description }}</p>
+            <div>
+              <h3>{{ home.partners[page].title }}</h3>
+              <p>{{ home.partners[page].description }}</p>
+            </div>
             <span class="action-text">{{ home.partners[page].action }}</span>
           </a>
         </li>
@@ -127,23 +127,21 @@ const home = {
     </div>
   </section>
 
-  <section class="home-handover wrap" aria-labelledby="home-handover-title">
-    <h2 id="home-handover-title">{{ home.handoverTitle }}</h2>
-    <div class="handover-grid">
-      <div>
-        <h3>{{ home.deliveryTitle }}</h3>
-        <p>{{ home.deliveryText }}</p>
-      </div>
-      <div>
-        <h3>{{ home.relayTitle }}</h3>
-        <p>{{ home.relayText }}</p>
-        <a class="detail-link" :href="links.relays">{{ home.relayLink }}</a>
+  <section class="home-handover" aria-labelledby="home-handover-title">
+    <div class="wrap handover-layout">
+      <h2 id="home-handover-title">{{ home.handoverTitle }}</h2>
+      <div class="handover-grid">
+        <div>
+          <h3>{{ home.deliveryTitle }}</h3>
+          <p>{{ home.deliveryText }}</p>
+        </div>
+        <div>
+          <h3>{{ home.relayTitle }}</h3>
+          <p>{{ home.relayText }}</p>
+          <a class="detail-link" :href="links.relays">{{ home.relayLink }}</a>
+        </div>
       </div>
     </div>
-    <aside class="home-access">
-      <p>{{ availability.status }}</p>
-      <a class="detail-link" :href="links.access">{{ availability.accessLink }}</a>
-    </aside>
   </section>
 </template>
 
@@ -152,31 +150,33 @@ const home = {
 .home-journey,
 .home-handover {
   color: #17362a;
-  padding-block: clamp(52px, 7vw, 98px);
+  padding-block: clamp(52px, 6.1vw, 88px);
 }
 
 .home-partners {
-  background: #faf9f4;
+  background: var(--paper);
 }
 
-.home-partners .section-heading {
+.partner-layout,
+.handover-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
-  align-items: end;
-  gap: 20px 46px;
-  margin-bottom: 30px;
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4.1vw, 64px);
 }
 
 .home-partners h2,
 .home-journey h2,
 .home-handover h2 {
-  font-size: clamp(2rem, 3.8vw, 3.25rem);
-  font-weight: 650;
-  letter-spacing: -.045em;
-  line-height: 1.08;
+  font-family: var(--display-font);
+  font-size: clamp(2.5rem, 4.25vw, 4rem);
+  font-weight: 480;
+  letter-spacing: -.04em;
+  line-height: 1;
+  text-wrap: initial;
 }
 
-.section-heading p,
+.partner-heading p,
 .partner-directory p,
 .journey-list p,
 .handover-grid p {
@@ -186,23 +186,26 @@ const home = {
   line-height: 1.6;
 }
 
+.partner-heading p {
+  max-width: 32ch;
+  margin-top: 12px;
+}
+
 .partner-directory {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-block: 1px solid #bac8bc;
   list-style: none;
 }
 
 .partner-directory li + li {
-  border-inline-start: 1px solid #bac8bc;
+  border-top: 1px solid #bac8bc;
 }
 
 .partner-directory a {
-  display: flex;
-  min-height: 100%;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(20px, 3vw, 35px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px clamp(15px, 3vw, 40px);
+  padding: 18px 4px;
 }
 
 .partner-directory a:hover {
@@ -212,13 +215,13 @@ const home = {
 .partner-directory h3,
 .journey-list h3,
 .handover-grid h3 {
-  font-size: clamp(1.16rem, 2vw, 1.52rem);
-  font-weight: 650;
-  letter-spacing: -.025em;
+  font-size: clamp(1.12rem, 1.8vw, 1.42rem);
+  font-weight: 640;
+  letter-spacing: -.018em;
 }
 
 .partner-directory p {
-  margin-block: 9px 22px;
+  margin-top: 4px;
 }
 
 .action-text,
@@ -229,10 +232,6 @@ const home = {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .24em;
-}
-
-.action-text {
-  margin-top: auto;
 }
 
 .detail-link {
@@ -247,14 +246,14 @@ const home = {
 }
 
 .home-journey {
-  background: #edf2e8;
+  background: #e9eee2;
 }
 
 .journey-layout {
   display: grid;
   grid-template-areas: 'capture copy';
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
-  gap: clamp(36px, 7vw, 100px);
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1fr);
+  gap: clamp(30px, 4.1vw, 64px);
   align-items: center;
 }
 
@@ -279,77 +278,69 @@ const home = {
 
 .journey-capture {
   grid-area: capture;
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  min-width: 0;
-  padding: clamp(16px, 3vw, 36px);
-  border: 1px solid #bac8bc;
-  background: #faf9f4;
+  width: min(100%, 340px);
+  justify-self: center;
 }
 
 .journey-capture img {
-  width: min(100%, 236px);
+  width: 100%;
   height: auto;
-  border: 1px solid #d5ded2;
-  border-radius: 6px;
+  aspect-ratio: 1080 / 1320;
+  object-fit: cover;
+  object-position: center 44%;
+  border: 1px solid #bbc9b8;
 }
 
 .journey-capture figcaption {
+  margin-top: 9px;
   color: #455e51;
   font-size: .75rem;
-  text-align: center;
+}
+
+.home-handover {
+  color: #fffcf2;
+  background: #15392c;
 }
 
 .handover-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(24px, 6vw, 85px);
-  margin-top: 28px;
-  border-block: 1px solid #bac8bc;
+  column-gap: clamp(20px, 4vw, 56px);
+  border-top: 1px solid #739282;
 }
 
 .handover-grid > div {
-  padding-block: 23px;
+  padding-top: 18px;
 }
 
 .handover-grid p {
   margin-top: 9px;
+  color: #dae8db;
 }
 
 .handover-grid .detail-link {
   margin-top: 3px;
+  color: #fffcf2;
 }
 
-.home-access {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 20px;
-  padding: 8px 0 8px 17px;
-  margin-top: 24px;
-  border-inline-start: 3px solid #b77c31;
-}
-
-.home-access p {
-  color: #455e51;
-  font-size: 14px;
+.home-handover a:focus-visible {
+  outline-color: #fffcf2;
 }
 
 @media (max-width: 700px) {
-  .home-partners .section-heading,
-  .partner-directory,
+  .partner-layout,
+  .handover-layout,
   .handover-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .partner-directory li + li,
   .handover-grid > div + div {
-    border-top: 1px solid #bac8bc;
-    border-inline-start: none;
+    margin-top: 16px;
+    border-top: 1px solid #739282;
   }
 
   .partner-directory a {
+    grid-template-columns: minmax(0, 1fr);
     padding-inline: 3px;
   }
 
@@ -359,8 +350,7 @@ const home = {
   }
 
   .journey-capture {
-    width: min(100%, 360px);
-    justify-self: center;
+    justify-self: start;
   }
 }
 </style>
