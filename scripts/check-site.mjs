@@ -40,22 +40,27 @@ try {
     const html = await response.text()
     assert(html.includes('<h1') && html.includes('<main'), 'Missing prerendered content: ' + route)
     if (route === '/' || route === '/en') {
+      const locale = route === '/' ? 'fr' : 'en'
       const main = html.match(/<main[\s\S]*?<\/main>/)[0]
-      assert(!/SEQUO Vendor|SEQUO Hub|vendor-(dashboard|orders)|hub-(dashboard|history)|role-grid/.test(main), 'Partner content on customer homepage: ' + route)
-      assert(main.includes('customer-home.webp') && main.includes('rider-invitation'), 'Missing customer journey or rider invitation: ' + route)
+      assert(main.includes('home-lead-actions') && main.includes('href="#devenir-partenaire"'), 'Missing visible homepage choices: ' + route)
+      for (const page of ['app', 'merchants', 'riders', 'hubPartners']) {
+        assert(main.includes(`href="${paths[locale][page]}"`), `Missing ${page} homepage link: ${route}`)
+      }
+      assert(main.includes('/screens/customer-home.webp') && main.includes('/screens/customer-basket.webp'), 'Missing genuine customer screenshots')
+      assert(!/commerce-local-partner\.webp|handoff-note|ecosystem-strip/.test(main), 'Old homepage hero elements are still present')
     }
     if (route === paths.fr.relays || route === paths.en.relays) {
       const main = html.match(/<main[\s\S]*?<\/main>/)[0]
-      assert(main.includes('retirer-colis') && main.includes('relay-pickup'), 'Missing customer collection guide')
+      assert(main.includes('retirer-colis') && main.includes('/screens/customer-delivery.webp'), 'Missing customer collection guide')
       assert(!main.includes('/screens/hub-') && !main.includes('SEQUO Hub'), 'Operator UI on customer collection page')
       assert(main.includes(route.startsWith('/en') ? paths.en.hubPartners : paths.fr.hubPartners), 'Missing discreet partner link')
     }
     if (route === paths.fr.hubPartners || route === paths.en.hubPartners) assert(html.includes('/screens/hub-dashboard.webp'), 'Missing operator screenshots on partner page')
     if (route === paths.fr.merchants || route === paths.en.merchants) {
-      assert(html.includes('merchant-catalogue-partner.webp') && html.includes('merchant-preparation-partner.webp'), 'Missing merchant illustrations')
+      assert(html.includes('/screens/vendor-dashboard.webp') && html.includes('/screens/vendor-orders.webp'), 'Missing actual merchant app previews')
       assert(html.includes('merchant-checklist') && html.includes('merchant-questions'), 'Missing merchant guidance')
     }
-    if (route === paths.fr.riders || route === paths.en.riders) assert(html.includes('rider-sequo-fabric.webp') && html.includes('rider-journey'), 'Missing rider photo or preserved animated route')
+    if (route === paths.fr.riders || route === paths.en.riders) assert(html.includes('/screens/rider-missions.webp') && html.includes('rider-journey'), 'Missing rider app preview or existing route guide')
     if (route === paths.fr.relays || route === paths.en.relays) assert(html.includes('relay-empty') && html.includes('points-disponibles'), 'Missing coming-soon relay empty state')
     if (route === paths.fr.access || route === paths.en.access || route === paths.fr.contact || route === paths.en.contact) assert(html.includes('https://wa.me/33780434690'), 'Missing approved WhatsApp contact')
     if (route === paths.fr.app || route === paths.en.app) assert(html.includes('customer-basket.webp') && html.includes('customer-delivery.webp') && html.includes('walkthrough-demo-note'), 'Missing real walkthrough captures/disclosure')
@@ -110,6 +115,12 @@ try {
         assert(state.scrollWidth <= width, `Overflow on ${route} at ${width}: ${state.scrollWidth}`)
         assert.equal(await evaluate('document.querySelectorAll("main h1").length', sessionId), 1)
         assert.equal(await evaluate(`document.querySelector('a[hreflang="${locale === 'fr' ? 'en' : 'fr'}"]').getAttribute('href')`, sessionId), paths[locale === 'fr' ? 'en' : 'fr'][page])
+        if (page === 'home') {
+          const actions = await evaluate(`Array.from(document.querySelectorAll('.home-lead-actions a'), a => ({ href: a.getAttribute('href'), bottom: a.getBoundingClientRect().bottom }))`, sessionId)
+          assert.deepEqual(actions.map(action => action.href), [paths[locale].app, '#devenir-partenaire'])
+          assert(actions.every(action => action.bottom > 0 && action.bottom <= (width === 1440 ? 1000 : 844)), 'Both homepage actions must be visible without opening navigation')
+          assert.equal(await evaluate('document.querySelectorAll("#devenir-partenaire .partner-directory a").length', sessionId), 3)
+        }
         if (width === 390) {
           await evaluate('document.querySelector(".menu-toggle").focus(); document.querySelector(".menu-toggle").click()', sessionId)
           assert(await evaluate('document.querySelector(".menu-toggle").getAttribute("aria-expanded") === "true"', sessionId))

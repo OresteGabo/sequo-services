@@ -3,11 +3,9 @@ import { computed, ref } from 'vue'
 import SequoIcon from './components/SequoIcon.vue'
 import AppScreens from './components/AppScreens.vue'
 import RiderJourney from './components/RiderJourney.vue'
-import RiderGlyph from './components/RiderGlyph.vue'
-import RelayPickup from './components/RelayPickup.vue'
-import AiImage from './components/AiImage.vue'
+import HomePage from './components/HomePage.vue'
+import ProductPreview from './components/ProductPreview.vue'
 import MerchantDetails from './components/MerchantDetails.vue'
-import { merchantGuide } from './content/merchant'
 import { publicContact, whatsappUrl } from './content/site'
 import AccessInfo from './components/AccessInfo.vue'
 import LegalPage from './components/LegalPage.vue'
@@ -22,8 +20,6 @@ const locale = route.locale
 const page = route.page
 const text = copy[locale]
 const accessText = experience[locale]
-const aiImageLabel = locale === 'fr' ? 'Image générée par IA' : 'AI-generated image'
-const aiArtworkLabel = locale === 'fr' ? 'Illustration créée avec l’IA' : 'Illustration created with AI'
 const menuOpen = ref(false)
 const menuToggle = ref<HTMLButtonElement | null>(null)
 const partnerMenu = ref<HTMLDetailsElement | null>(null)
@@ -31,7 +27,14 @@ const products: ProductPage[] = ['app', 'merchants', 'riders', 'hubPartners']
 const partners: ProductPage[] = ['merchants', 'riders', 'hubPartners']
 const product = page in text.products ? text.products[page as ProductPage] : null
 const link = (id: Page) => paths[locale][id]
-const contactCopy = page === 'home' ? text.home : page === 'relays' ? {
+const previewCaption = locale === 'fr' ? 'Capture de l’application · Données de démonstration' : 'French-language app screenshot · Demonstration data'
+const productPreviews = {
+  app: { id: 'customer-markets', alt: locale === 'fr' ? 'Écran des commerces dans l’application client SEQUO' : 'Shop listings in the SEQUO customer app' },
+  merchants: { id: 'vendor-dashboard', alt: locale === 'fr' ? 'Tableau de bord dans l’application commerçant SEQUO' : 'Dashboard in the SEQUO merchant app' },
+  riders: { id: 'rider-missions', alt: locale === 'fr' ? 'Missions dans l’application livreur SEQUO' : 'Delivery missions in the SEQUO rider app' },
+} satisfies Record<Exclude<ProductPage, 'hubPartners'>, { id: string; alt: string }>
+const productPreview = page in productPreviews ? productPreviews[page as keyof typeof productPreviews] : undefined
+const contactCopy = page === 'relays' ? {
   contactTitle: locale === 'fr' ? 'Une question' : 'A question',
   contactEmphasis: locale === 'fr' ? 'sur votre retrait ?' : 'about collection?',
   contactText: locale === 'fr' ? 'Un doute sur les possibilités de retrait ou les informations à préparer ? Consultez l’aide ou contactez l’équipe.' : 'Unsure about collection options or what to bring? Visit help or contact the team.',
@@ -82,24 +85,28 @@ function prepareEmail() {
   <main id="contenu" tabindex="-1">
     <section v-if="!route.found" class="wrap not-found"><p class="section-label">404</p><h1>{{ text.notFound.title }}</h1><p>{{ text.notFound.text }}</p><a class="button" :href="link('home')">{{ text.notFound.action }}<SequoIcon name="arrow" /></a></section>
 
-    <template v-else-if="page === 'home'">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy"><h1 id="hero-title">{{ text.home.title }}<br /><em>{{ text.home.emphasis }}</em></h1><p class="hero-lead">{{ text.home.lead }}</p><div class="hero-actions"><a class="button" :href="link('app')">{{ text.home.action }}<SequoIcon name="arrow" /></a><a class="text-link" :href="link('help')">{{ text.home.secondary }}<SequoIcon name="arrow-down" /></a></div></div>
-        <figure class="hero-visual"><img class="hero-photo" src="/images/commerce-local-partner.webp" :alt="text.home.imageAlt" width="960" height="1200" fetchpriority="high" /><div class="handoff-note"><span class="icon-circle"><SequoIcon name="check" /></span><div><strong>{{ text.home.handoff }}</strong><span>{{ text.home.handoffSmall }}</span></div></div><figcaption><span class="ai-label">{{ aiImageLabel }}</span>{{ text.home.imageCaption }}</figcaption></figure>
-      </section>
-      <aside class="availability-notice wrap"><p><span class="availability-label"><span aria-hidden="true"></span>{{ accessText.status }}</span><span>{{ accessText.statusText }}</span></p><a class="text-link" :href="link('access')">{{ accessText.accessLink }}<SequoIcon name="arrow" /></a></aside>
-      <nav class="ecosystem-strip wrap" :aria-label="text.home.customerNav"><p>{{ text.home.strip }}<br /><strong>{{ text.home.stripStrong }}</strong></p><a href="#app-title"><SequoIcon name="bag" />{{ text.home.browse }}<SequoIcon name="arrow" /></a><a href="#journey-title"><SequoIcon name="route" />{{ text.home.howTitle }}<SequoIcon name="arrow" /></a><a :href="link('help')"><SequoIcon name="info" />{{ text.nav.help }}<SequoIcon name="arrow" /></a></nav>
-      <section class="app-introduction section-space" aria-labelledby="app-title"><div class="wrap split-layout"><div class="section-copy"><p class="section-label">SEQUO</p><h2 id="app-title">{{ text.home.appTitle }}<br /><em>{{ text.home.appEmphasis }}</em></h2><p class="section-intro">{{ text.home.appText }}</p><ul class="feature-checks"><li v-for="item in text.products.app.features" :key="item.title"><SequoIcon name="check" />{{ item.title }}</li></ul><a class="text-link" :href="link('app')">{{ text.home.appAction }}<SequoIcon name="arrow" /></a></div><AppScreens :screens="text.products.app.screens" :locale="locale" /></div></section>
-
-      <section class="journey-section section-space"><div class="wrap"><h2 id="journey-title">{{ text.home.howTitle }}</h2><ol class="journey-grid"><li v-for="(step, i) in text.home.steps" :key="step.title"><span class="step-number">0{{ i + 1 }}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li></ol></div></section>
-      <aside class="rider-invitation wrap" aria-labelledby="rider-title"><span class="rider-invitation-icon"><RiderGlyph /></span><div><h2 id="rider-title">{{ text.home.riderTitle }}</h2><p>{{ text.home.riderText }}</p></div><a class="text-link" :href="link('riders')">{{ text.home.riderAction }}<SequoIcon name="arrow" /></a></aside>
-    </template>
+    <HomePage v-else-if="page === 'home'" :locale="locale" />
 
     <AccessInfo v-else-if="page === 'access'" :locale="locale" />
     <LegalPage v-else-if="page === 'privacy' || page === 'terms'" :locale="locale" :kind="page" />
 
     <template v-else-if="page === 'relays'">
-      <section class="product-hero wrap relay-customer-hero" aria-labelledby="relay-title"><div class="product-copy"><p class="product-label"><SequoIcon name="parcel" />{{ text.nav.relays }}</p><h1 id="relay-title">{{ text.relays.title }}<br /><em>{{ text.relays.emphasis }}</em></h1><p class="hero-lead">{{ text.relays.lead }}</p><div class="hero-actions"><a class="button" :href="link('app')">{{ text.relays.action }}<SequoIcon name="arrow" /></a><a class="text-link" href="#retirer-colis">{{ text.relays.how }}<SequoIcon name="arrow-down" /></a></div></div><figure class="relay-customer-visual"><RelayPickup /><figcaption><span class="ai-label">{{ aiArtworkLabel }}</span>{{ text.relays.visualCaption }}</figcaption></figure></section>
+      <section class="product-hero wrap relay-customer-hero" aria-labelledby="relay-title">
+        <div class="product-copy">
+          <h1 id="relay-title">{{ text.relays.title }}</h1>
+          <p class="hero-lead">{{ text.relays.lead }}</p>
+          <div class="hero-actions">
+            <a class="button" :href="link('app')">{{ text.relays.action }}</a>
+            <a class="text-link" href="#retirer-colis">{{ text.relays.how }}</a>
+          </div>
+        </div>
+        <ProductPreview
+          src="/screens/customer-delivery.webp"
+          :alt="locale === 'fr' ? 'Écran de choix de livraison et de retrait de SEQUO' : 'Delivery and collection selection in the SEQUO app'"
+          :caption="previewCaption"
+          priority
+        />
+      </section>
       <section id="points-disponibles" class="relay-empty wrap" aria-labelledby="relay-empty-title"><span class="outline-icon"><SequoIcon name="pin" /></span><p class="section-label">{{ accessText.relayStatus }}</p><h2 id="relay-empty-title">{{ accessText.relayTitle }}</h2><p>{{ accessText.relayText }}</p><a class="text-link" :href="link('contact')">{{ accessText.relayAction }}<SequoIcon name="arrow" /></a></section>
       <section class="section-space wrap"><div class="section-heading"><h2>{{ text.relays.intro }}</h2><p class="section-intro">{{ text.relays.detail }}</p></div><div class="feature-grid"><article v-for="item in text.relays.features" :key="item.title"><span class="outline-icon"><SequoIcon :name="item.icon" /></span><h3>{{ item.title }}</h3><p>{{ item.text }}</p></article></div></section>
       <section id="retirer-colis" class="journey-section section-space"><div class="wrap"><h2>{{ text.relays.how }}</h2><ol class="journey-grid"><li v-for="(step, i) in text.relays.steps" :key="step.title"><span class="step-number">0{{ i + 1 }}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li></ol></div></section>
@@ -108,7 +115,28 @@ function prepareEmail() {
     </template>
 
     <template v-else-if="product">
-      <section class="product-hero wrap" :class="{ 'rider-hero': page === 'riders' }" aria-labelledby="product-title"><div class="product-copy"><p class="product-label"><SequoIcon :name="product.icon" />{{ page === 'riders' ? (locale === 'fr' ? 'Devenir partenaire · SEQUO Rider' : 'Become a partner · SEQUO Rider') : product.product }}</p><h1 id="product-title">{{ product.title }}<br /><em>{{ product.emphasis }}</em></h1><p class="hero-lead">{{ product.lead }}</p><div class="hero-actions"><a class="button" :href="page === 'app' ? link('access') : '#partner-application'">{{ page === 'app' ? accessText.accessLink : locale === 'fr' ? 'Déposer ma candidature' : 'Apply to partner' }}<SequoIcon name="arrow" /></a><a class="text-link" :href="page === 'riders' ? '#parcours-livreur' : page === 'app' ? '#commander' : '#dans-application'">{{ page === 'riders' ? (locale === 'fr' ? 'Découvrez votre parcours' : 'Explore the rider journey') : text.common.inside }}<SequoIcon name="arrow-down" /></a></div></div><AiImage v-if="page === 'riders'" class="rider-hero-photo" src="/images/rider-sequo-fabric.webp" :alt="locale === 'fr' ? 'Image générée par IA : un livreur casqué sur un scooter gris, avec un sac de livraison vert en tissu zippé dont les deux bandes blanches forment le S de SEQUO, devant un commerce portant une petite enseigne partenaire.' : 'AI-generated image: a helmeted rider on a gray scooter with a green zippered fabric delivery bag whose two white bands form the SEQUO S, outside a shop with a small partner sign.'" :caption="locale === 'fr' ? 'Scène fictive · Un livreur et son colis SEQUO.' : 'Fictional scene · A rider and a SEQUO delivery package.'" :locale="locale" priority /><AiImage v-else-if="page === 'merchants'" src="/images/merchant-catalogue-partner.webp" :alt="merchantGuide[locale].catalogueAlt" :caption="merchantGuide[locale].catalogueCaption" :locale="locale" priority /><AppScreens v-else :screens="product.screens" :locale="locale" compact /></section>
+      <section class="product-hero wrap" aria-labelledby="product-title">
+        <div class="product-copy">
+          <h1 id="product-title">{{ product.title }}</h1>
+          <p class="hero-lead">{{ product.lead }}</p>
+          <div class="hero-actions">
+            <a class="button" :href="page === 'app' ? link('access') : '#partner-application'">
+              {{ page === 'app' ? accessText.accessLink : locale === 'fr' ? 'Déposer ma candidature' : 'Apply to partner' }}
+            </a>
+            <a class="text-link" :href="page === 'riders' ? '#parcours-livreur' : page === 'app' ? '#commander' : '#dans-application'">
+              {{ page === 'riders' ? (locale === 'fr' ? 'Comprendre les missions' : 'How deliveries work') : text.common.inside }}
+            </a>
+          </div>
+        </div>
+        <ProductPreview
+          v-if="productPreview"
+          :src="`/screens/${productPreview.id}.webp`"
+          :alt="productPreview.alt"
+          :caption="previewCaption"
+          priority
+        />
+        <AppScreens v-else :screens="product.screens" :locale="locale" compact />
+      </section>
       <CustomerWalkthrough v-if="page === 'app'" :locale="locale" />
       <RiderJourney v-if="page === 'riders'" :locale="locale" :steps="product.steps" />
       <section class="section-space wrap"><div class="section-heading"><h2>{{ product.intro }}</h2><p class="section-intro">{{ product.detail }}</p></div><div class="feature-grid"><article v-for="item in product.features" :key="item.title"><span class="outline-icon"><SequoIcon :name="item.icon" /></span><h3>{{ item.title }}</h3><p>{{ item.text }}</p></article></div></section>
@@ -120,8 +148,18 @@ function prepareEmail() {
     </template>
 
     <template v-else-if="page === 'about'">
-      <section class="page-heading wrap"><p class="section-label">SEQUO</p><h1>{{ text.about.title }}<br /><em>{{ text.about.emphasis }}</em></h1><p class="hero-lead">{{ text.about.lead }}</p></section>
-      <section class="about-story wrap"><figure><img src="/images/commerce-local-partner.webp" :alt="text.home.imageAlt" width="960" height="1200" /><figcaption><span class="ai-label">{{ aiImageLabel }}</span>{{ text.home.imageCaption }}</figcaption></figure><div><h2>{{ text.about.storyTitle }}</h2><p v-for="paragraph in text.about.story" :key="paragraph">{{ paragraph }}</p><a class="text-link" :href="link('app')">{{ text.home.action }}<SequoIcon name="arrow" /></a></div></section>
+      <section class="page-heading wrap">
+        <h1>{{ text.about.title }}</h1>
+        <p class="hero-lead">{{ text.about.lead }}</p>
+      </section>
+      <section class="about-story wrap">
+        <div>
+          <h2>{{ text.about.storyTitle }}</h2>
+          <p v-for="paragraph in text.about.story" :key="paragraph">{{ paragraph }}</p>
+          <a class="text-link" :href="link('app')">{{ text.home.action }}</a>
+        </div>
+        <ProductPreview src="/screens/customer-home.webp" :alt="text.home.captureAlt" :caption="previewCaption" />
+      </section>
       <section class="section-space wrap"><div class="feature-grid"><article v-for="item in text.about.values" :key="item.title"><span class="outline-icon"><SequoIcon :name="item.icon" /></span><h2>{{ item.title }}</h2><p>{{ item.text }}</p></article></div></section>
       <section class="place-section"><div class="wrap"><span class="outline-icon"><SequoIcon name="pin" /></span><h2>{{ text.about.placeTitle }}</h2><p>{{ text.about.placeText }}</p><a class="text-link" :href="link('contact')">{{ contactCopy.contactAction }}<SequoIcon name="arrow" /></a></div></section>
     </template>
@@ -136,7 +174,7 @@ function prepareEmail() {
       <section class="contact-layout wrap"><aside><span class="outline-icon"><SequoIcon name="person" /></span><h2>{{ text.contact.emailLabel }}</h2><a class="email-address" :href="mail('Bonjour SEQUO')">{{ publicContact.email }}</a><div class="whatsapp-contact"><p class="section-label">WhatsApp</p><a class="text-link" :href="whatsappUrl" target="_blank" rel="noopener noreferrer">{{ publicContact.whatsappNumber }}<SequoIcon name="arrow" /></a><p class="channel-note">{{ accessText.whatsappNote }}</p></div><div class="contact-related"><a :href="link('merchants')">{{ text.nav.merchants }}<SequoIcon name="arrow" /></a><a :href="link('riders')">{{ text.nav.riders }}<SequoIcon name="arrow" /></a><a :href="link('relays')">{{ text.nav.relays }}<SequoIcon name="arrow" /></a><a :href="link('help')">{{ text.nav.help }}<SequoIcon name="arrow" /></a></div></aside><form class="contact-form" :action="mail(locale === 'fr' ? 'Bonjour SEQUO' : 'Hello SEQUO')" method="post" enctype="text/plain" @submit.prevent="prepareEmail"><label>{{ text.contact.name }}<input v-model="name" name="name" autocomplete="name" :placeholder="text.contact.namePlaceholder" maxlength="120" required /></label><label>{{ text.contact.topic }}<select v-model="topic" name="topic"><option v-for="item in text.contact.topics" :key="item">{{ item }}</option></select></label><label>{{ text.contact.message }}<textarea v-model="message" name="message" :placeholder="text.contact.messagePlaceholder" rows="6" minlength="10" maxlength="3000" required></textarea></label><button class="button" type="submit">{{ text.contact.action }}<SequoIcon name="arrow" /></button><p class="form-note">{{ text.contact.note }}</p><p class="channel-note">{{ accessText.contactPrivacy }} <a :href="link('privacy')">{{ accessText.privacyLink }}</a></p></form></section>
     </template>
 
-    <section v-if="route.found && !['contact', 'access', 'privacy', 'terms'].includes(page)" class="contact-band wrap"><div><h2>{{ contactCopy.contactTitle }}<br /><em>{{ contactCopy.contactEmphasis }}</em></h2><p>{{ contactCopy.contactText }}</p><a class="button button-light" :href="link('contact')">{{ contactCopy.contactAction }}<SequoIcon name="arrow" /></a></div><img src="/brand/sequo-symbol-white.svg" alt="" width="464" height="448" aria-hidden="true" /></section>
+    <section v-if="route.found && !['home', 'contact', 'access', 'privacy', 'terms'].includes(page)" class="contact-band wrap"><div><h2>{{ contactCopy.contactTitle }}<br /><em>{{ contactCopy.contactEmphasis }}</em></h2><p>{{ contactCopy.contactText }}</p><a class="button button-light" :href="link('contact')">{{ contactCopy.contactAction }}<SequoIcon name="arrow" /></a></div></section>
   </main>
 
   <footer class="site-footer wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" :href="link('home')" :aria-label="text.homeLabel"><img src="/brand/sequo-logo-light.svg" alt="SEQUO" width="1622" height="448" /></a><p>{{ text.common.footerLine }}<br />{{ text.common.footerSub }}</p></div><nav :aria-label="text.footerNav"><a v-for="id in ['app', 'access', 'relays', 'riders', 'merchants', 'about', 'help', 'contact'] as Page[]" :key="id" :href="link(id)" :aria-current="page === id ? 'page' : undefined">{{ text.nav[id] }}</a></nav><a class="footer-mail" :href="mail('Bonjour SEQUO')">{{ publicContact.email }}<SequoIcon name="arrow" /></a></div><div class="footer-bottom"><p>© {{ new Date().getFullYear() }} SEQUO Services</p><nav class="footer-legal" :aria-label="locale === 'fr' ? 'Informations du site' : 'Website information'"><a :href="link('privacy')">{{ accessText.privacyLink }}</a><a :href="link('terms')">{{ accessText.termsLink }}</a></nav><div class="footer-languages" role="group" :aria-label="text.language"><a :href="paths.fr[page]" lang="fr" hreflang="fr" :aria-current="locale === 'fr' ? 'true' : undefined">Français</a><a :href="paths.en[page]" lang="en" hreflang="en" :aria-current="locale === 'en' ? 'true' : undefined">English</a></div><a href="#top">{{ text.common.top }}<SequoIcon name="arrow-up" /></a></div></footer>

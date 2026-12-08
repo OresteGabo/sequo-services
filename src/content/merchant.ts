@@ -5,7 +5,7 @@ export const merchantGuide: Record<Locale, Guide> = {
     catalogueAlt: 'Image générée par IA : une commerçante photographie un textile pour préparer son catalogue.', catalogueCaption: 'Scène fictive · Préparer les photos de son catalogue.',
     packingTitle: 'La commande se prépare dans votre boutique.', packingLead: 'SEQUO Vendor vous aide à organiser les étapes. Votre équipe garde la main sur les produits et sur leur préparation avant la prise en charge du colis.',
     packingPoints: ['Consultez les articles, les quantités et les options de la commande reçue.', 'Confirmez la préparation et protégez les produits avec un emballage adapté.', 'Signalez le colis prêt et retrouvez les étapes enregistrées jusqu’à sa remise.'],
-    packingAlt: 'Image générée par IA : un commerçant protège un bol avec du papier kraft avant de le mettre en colis.', packingCaption: 'Scène fictive · Emballer une commande avec soin.',
+    packingAlt: 'Écran des commandes dans SEQUO Vendor, avec leurs états de préparation.', packingCaption: 'SEQUO Vendor · Capture des commandes avec des données de démonstration',
     prepareTitle: 'Avant de nous présenter votre boutique.', prepareLead: 'Quelques informations concrètes permettent à l’équipe de comprendre votre activité et de discuter des possibilités de partenariat dans votre zone.',
     checklist: [
       { title: 'Votre commerce et votre localisation.', text: 'Indiquez le nom de la boutique, son activité, son quartier et la personne à contacter.' },
@@ -24,7 +24,7 @@ export const merchantGuide: Record<Locale, Guide> = {
     catalogueAlt: 'AI-generated image: a shopkeeper photographs a textile to prepare her product catalogue.', catalogueCaption: 'Fictional scene · Preparing catalogue photography.',
     packingTitle: 'Preparation happens in your shop.', packingLead: 'SEQUO Vendor helps you organise the steps. Your team stays responsible for the products and their preparation before the parcel is collected.',
     packingPoints: ['Review the items, quantities and options in the incoming order.', 'Confirm preparation and protect the products with suitable packaging.', 'Mark the parcel ready and follow the recorded steps through to handover.'],
-    packingAlt: 'AI-generated image: a shopkeeper protects a ceramic bowl with kraft paper before packing it.', packingCaption: 'Fictional scene · Packing an order with care.',
+    packingAlt: 'Order list in SEQUO Vendor showing preparation statuses.', packingCaption: 'SEQUO Vendor · Orders screenshot with demonstration data',
     prepareTitle: 'Before introducing your shop.', prepareLead: 'A few practical details help the team understand your business and discuss partnership opportunities in your area.',
     checklist: [
       { title: 'Your shop and its location.', text: 'Share the shop name, its activity, neighbourhood and the person to contact.' },
