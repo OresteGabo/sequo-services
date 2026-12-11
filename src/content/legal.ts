@@ -1,8 +1,36 @@
 import type { Locale } from './pages'
+
+export const accountDeletionId = 'account-deletion'
+
+export const accountDeletionContent = {
+  fr: {
+    title: 'Supprimer un compte SEQUO',
+    footerLink: 'Suppression de compte',
+    intro: 'Demandez la suppression de votre compte de l’application SEQUO et des données personnelles associées, même sans accéder à l’application.',
+    instructions: 'Écrivez à {email} depuis l’adresse e-mail associée au compte, si possible. Relisez le brouillon et envoyez-le depuis votre messagerie.',
+    action: 'Préparer un e-mail de demande',
+    identity: 'L’équipe peut vérifier que le compte vous appartient avant de traiter la demande. Gardez vos mots de passe, codes et pièces d’identité privés.',
+    retention: 'Certains documents peuvent être conservés si la loi l’exige, notamment pour la comptabilité ou le règlement d’un litige.',
+    subject: 'Demande de suppression de compte SEQUO',
+    body: 'Bonjour,\r\n\r\nJe souhaite demander la suppression de mon compte dans l’application SEQUO et des données personnelles associées.\r\n\r\nMerci.',
+  },
+  en: {
+    title: 'Delete a SEQUO account',
+    footerLink: 'Account deletion',
+    intro: 'You can request deletion of your SEQUO app account and associated personal data even if you cannot access the app.',
+    instructions: 'Email {email} from the address linked to your account if possible. Review the draft and send it from your email app.',
+    action: 'Prepare a deletion request email',
+    identity: 'The team may verify that the account belongs to you before processing your request. Keep your passwords, codes and identity documents private.',
+    retention: 'Some records may be kept where the law requires it, including accounting or dispute records.',
+    subject: 'SEQUO account deletion request',
+    body: 'Hello,\r\n\r\nI would like to request deletion of my SEQUO app account and its associated personal data.\r\n\r\nThank you.',
+  },
+}
+
 type LegalDocument = { title: string; lead: string; updated: string; sections: { id: string; title: string; paragraphs: string[]; links?: { label: string; href: string }[] }[] }
 export const legalContent: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> = {
   fr: {
-    privacy: { title: 'Confidentialité du site', lead: 'Comment les informations sont utilisées lorsque vous consultez ce site de présentation ou contactez SEQUO.', updated: 'Mis à jour le 9 novembre 2026', sections: [
+    privacy: { title: 'Confidentialité du site', lead: 'Comment les informations sont utilisées lorsque vous consultez ce site de présentation ou contactez SEQUO.', updated: 'Mis à jour le 11 décembre 2026', sections: [
       { id: 'contact', title: 'Votre interlocuteur', paragraphs: ['Ce site présente SEQUO. L’implantation prévue au lancement est Lomé, au Togo. Pour une question sur vos informations ou pour exercer un droit applicable, contactez contact@sequoservice.com. Cette notice décrit le site public ; les traitements liés aux comptes, commandes et livraisons des applications doivent être présentés dans leurs notices propres.'] },
       { id: 'navigation', title: 'Consulter le site', paragraphs: ['Vous pouvez consulter les pages sans créer de compte. La consultation du site ne demande pas votre position GPS et ne contient pas de formulaire de paiement.', 'Le code de ce site n’intègre pas de traceur publicitaire ni d’outil de mesure d’audience. Le choix de langue utilise des liens vers les pages traduites, sans enregistrer un profil de navigation. Des mécanismes techniques de sécurité du fournisseur peuvent toutefois intervenir lors de la consultation.'] },
       { id: 'messages', title: 'Nous écrire', paragraphs: ['Le formulaire Contact prépare un brouillon dans votre application de messagerie. Le texte saisi reste dans la page tant que vous ne choisissez pas de poursuivre ; ce formulaire ne transmet pas de message à une base de données SEQUO. Vous relisez puis envoyez vous-même votre email.', 'Un lien WhatsApp ouvre le service WhatsApp avec le numéro public de SEQUO. Vous choisissez de poursuivre et d’envoyer votre message. Votre fournisseur de messagerie et WhatsApp traitent ensuite les informations selon leurs propres conditions.', 'Si vous envoyez un message, SEQUO reçoit les coordonnées et le contenu que vous partagez afin de répondre et de suivre votre demande. Limitez les informations au nécessaire. N’envoyez pas de code de retrait, mot de passe, pièce d’identité ou donnée de paiement dans une demande générale.'] },
@@ -21,7 +49,7 @@ export const legalContent: Record<Locale, Record<'privacy' | 'terms', LegalDocum
     ] },
   },
   en: {
-    privacy: { title: 'Website privacy', lead: 'How information is used when you browse this presentation website or contact SEQUO.', updated: 'Updated 9 November 2026', sections: [
+    privacy: { title: 'Website privacy', lead: 'How information is used when you browse this presentation website or contact SEQUO.', updated: 'Updated 11 December 2026', sections: [
       { id: 'contact', title: 'Who to contact', paragraphs: ['This website presents SEQUO. Its planned launch location is Lomé, Togo. Contact contact@sequoservice.com with questions about your information or to exercise an applicable right. This notice describes the public website; app accounts, orders and deliveries require their own notices.'] },
       { id: 'navigation', title: 'Browsing the website', paragraphs: ['You can browse without creating an account. Browsing this website does not request GPS location or provide a payment form.', 'The website code does not integrate advertising trackers or audience analytics. Language selection uses links to translated pages without storing a browsing profile. Technical security mechanisms from the delivery provider may nevertheless operate when you visit.'] },
       { id: 'messages', title: 'Writing to us', paragraphs: ['The Contact form prepares a draft in your email application. Entered text stays in the page until you choose to continue; this form does not send a message to a SEQUO database. You review and send the email yourself.', 'A WhatsApp link opens WhatsApp with SEQUO’s public number. You choose whether to continue and send a message. Your email provider and WhatsApp then handle information under their own terms.', 'If you send a message, SEQUO receives the contact details and content you share to respond and follow up on your request. Share only what is needed. Do not include collection codes, passwords, identity documents or payment data in a general enquiry.'] },
